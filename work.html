@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Past Work | Corey Stephens Media LLC</title>
+<meta name="description" content="Video and photography work for businesses, families and events across Springfield and Southwest Missouri.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+ <div class="bar">
+  <a class="brand" href="index.html">Corey Stephens<span>Media LLC</span></a>
+  <nav>
+   <a href="services.html">Services</a>
+   <a href="work.html">Past Work</a>
+   <a href="about.html">About</a>
+   <a href="contact.html">Contact</a>
+   <a class="cta" href="onboarding.html">Get On Boarded</a>
+  </nav>
+ </div>
+</header>
+
+<section class="wrap">
+ <p class="eyebrow">Past Work</p>
+ <h1>A few pieces from recent projects.</h1>
+ <p class="lead">Video, photography and content work for businesses, families and events around Springfield and Southwest Missouri.</p>
+ <div class="filters" id="filters"></div>
+</section>
+
+<section class="wrap">
+ <div class="gallery" id="gallery"></div>
+ <div class="note" id="empty" style="margin-top:20px">
+  This gallery fills from the <b>images</b> folder. Drop your photos in there, then tell me the categories and captions and I will finish this page.
+ </div>
+</section>
+
+<section class="wrap band">
+ <h2>Want to see something specific?</h2>
+ <p>Ask about work in your industry and I will send examples that fit.</p>
+ <a class="btn" href="contact.html">Ask for examples</a>
+</section>
+
+<footer class="site">
+ <div class="wrap">
+  <div class="cols">
+   <div><h4>Corey Stephens Media LLC</h4><p class="muted">Springfield &amp; Southwest Missouri.</p></div>
+   <div><h4>Contact</h4><p><a href="mailto:coreystephensmedia@gmail.com">coreystephensmedia@gmail.com</a><br><a href="tel:+14174142618">(417) 414-2618</a></p></div>
+   <div><h4>Studio</h4><p class="muted">The Pocket Society<br>Battlefield, Missouri<br>Text <a href="tel:+14174142618">417-414-2618</a></p></div>
+   <div><h4>More</h4><p><a href="onboarding.html">Client onboarding</a><br><a href="privacy.html">Privacy policy</a></p></div>
+  </div>
+  <p class="fine">&copy; <span id="yr">2026</span> Corey Stephens Media LLC.</p>
+ </div>
+</footer>
+
+<script>
+// List your images here, then add a category to each. Example:
+// {src:"images/ball-1.jpg", cat:"Events", alt:"Marine Corps Ball color guard"}
+const WORK=[
+ // {src:"images/example.jpg", cat:"Video", alt:"Brand film for a local business"},
+];
+const cats=[...new Set(WORK.map(w=>w.cat))];
+const f=document.getElementById("filters");
+if(WORK.length){
+ f.innerHTML=`<button class="on" data-c="all">All</button>`+cats.map(c=>`<button data-c="${c}">${c}</button>`).join("");
+ f.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  [...f.children].forEach(x=>x.classList.toggle("on",x===b));
+  paint(b.dataset.c);
+ });
+ paint("all");
+}else{
+ document.getElementById("empty").style.display="block";
+}
+function paint(cat){
+ const list=cat==="all"?WORK:WORK.filter(w=>w.cat===cat);
+ document.getElementById("gallery").innerHTML=list.map(w=>
+  `<figure><img src="${w.src}" alt="${w.alt||""}" loading="lazy"></figure>`).join("");
+ document.getElementById("empty").style.display=list.length?"none":"block";
+}
+document.getElementById("yr").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>

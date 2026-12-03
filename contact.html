@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Corey Stephens Media LLC</title>
+<meta name="description" content="Get in touch with Corey Stephens Media LLC about video, photography or brand content in Springfield and Southwest Missouri.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+ <div class="bar">
+  <a class="brand" href="index.html">Corey Stephens<span>Media LLC</span></a>
+  <nav>
+   <a href="services.html">Services</a>
+   <a href="work.html">Past Work</a>
+   <a href="about.html">About</a>
+   <a href="contact.html">Contact</a>
+   <a class="cta" href="onboarding.html">Get On Boarded</a>
+  </nav>
+ </div>
+</header>
+
+<section class="wrap">
+ <p class="eyebrow">Contact</p>
+ <h1>Tell me what you are working on.</h1>
+ <p class="lead">A few sentences is plenty to start. I reply to everything myself, usually the same day.</p>
+</section>
+
+<section class="wrap split">
+ <div>
+  <form id="f" novalidate>
+   <div class="frow">
+    <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name"></div>
+    <div><label for="biz">Business <span class="note">(if it applies)</span></label><input id="biz" name="business" autocomplete="organization"></div>
+   </div>
+   <div class="frow">
+    <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"></div>
+    <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+   </div>
+   <label for="kind">What do you need?</label>
+   <select id="kind" name="type">
+    <option>Video</option><option>Photography</option><option>Photo and video together</option>
+    <option>Headshots</option><option>Event coverage</option><option>Studio rental</option><option>Not sure yet</option>
+   </select>
+   <label for="when">When do you need it?</label>
+   <input id="when" name="when" placeholder="A date, or just roughly">
+   <label for="msg">What are you working on?</label>
+   <textarea id="msg" name="message" rows="5" placeholder="A bit about the business, what the work needs to do, and anything you already know."></textarea>
+   <button class="btn full" type="submit" id="send">Send it</button>
+   <p class="form-status note" id="status"></p>
+  </form>
+ </div>
+ <div class="panel">
+  <h3>Reach me directly</h3>
+  <p><a href="mailto:coreystephensmedia@gmail.com">coreystephensmedia@gmail.com</a><br>
+     <a href="tel:+14174142618">(417) 414-2618</a></p>
+  <h3 style="margin-top:26px">Studio rental</h3>
+  <p class="muted">The Pocket Society is in Battlefield, Missouri. For member questions, text <a href="tel:+14174142618">417-414-2618</a>.</p>
+  <p><a class="btn ghost" href="studio-rental.html">Check availability</a></p>
+  <h3 style="margin-top:26px">In a hurry?</h3>
+  <p class="muted">The estimate tool gives you a price in about a minute.</p>
+  <p><a class="btn ghost" href="build-your-shoot.html">Build your shoot</a></p>
+ </div>
+</section>
+
+<footer class="site">
+ <div class="wrap">
+  <div class="cols">
+   <div><h4>Corey Stephens Media LLC</h4><p class="muted">Springfield &amp; Southwest Missouri.</p></div>
+   <div><h4>Contact</h4><p><a href="mailto:coreystephensmedia@gmail.com">coreystephensmedia@gmail.com</a><br><a href="tel:+14174142618">(417) 414-2618</a></p></div>
+   <div><h4>Studio</h4><p class="muted">The Pocket Society<br>Battlefield, Missouri<br>Text <a href="tel:+14174142618">417-414-2618</a></p></div>
+   <div><h4>More</h4><p><a href="onboarding.html">Client onboarding</a><br><a href="privacy.html">Privacy policy</a></p></div>
+  </div>
+  <p class="fine">&copy; <span id="yr">2026</span> Corey Stephens Media LLC.</p>
+ </div>
+</footer>
+
+<script>
+// Paste your Formspree endpoint between the quotes to have this form email you.
+const FORM_ENDPOINT = "";
+const f=document.getElementById("f"), st=document.getElementById("status");
+f.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const d=Object.fromEntries(new FormData(f).entries());
+ if(!d.name||(!d.email&&!d.phone)){st.textContent="Add your name and an email or phone so I can reply.";return}
+ if(!FORM_ENDPOINT){
+  st.textContent="This form is not connected yet. Email coreystephensmedia@gmail.com or call (417) 414-2618 and I will get right back to you.";
+  return;
+ }
+ st.textContent="Sending…";
+ try{
+  const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
+  st.textContent=r.ok?"Thanks — that came through. I will reply shortly.":"Something went wrong sending it. Email coreystephensmedia@gmail.com instead.";
+ }catch(err){ st.textContent="Could not send it. Email coreystephensmedia@gmail.com instead."; }
+});
+document.getElementById("yr").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>

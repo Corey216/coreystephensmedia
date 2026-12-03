@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Onboarding | Corey Stephens Media LLC</title>
+<meta name="description" content="New client onboarding for Corey Stephens Media LLC — tell me about your business and your project.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+ <div class="bar">
+  <a class="brand" href="index.html">Corey Stephens<span>Media LLC</span></a>
+  <nav>
+   <a href="services.html">Services</a>
+   <a href="work.html">Past Work</a>
+   <a href="about.html">About</a>
+   <a href="contact.html">Contact</a>
+   <a class="cta" href="onboarding.html">Get On Boarded</a>
+  </nav>
+ </div>
+</header>
+
+<section class="wrap">
+ <p class="eyebrow">Onboarding</p>
+ <h1>Let&rsquo;s get your project started.</h1>
+ <p class="lead">Fill this in once and I have everything I need to plan the work. It takes about five minutes.</p>
+</section>
+
+<section class="wrap">
+ <form id="f" novalidate>
+  <div class="panel">
+   <h3>You and your business</h3>
+   <div class="frow">
+    <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name"></div>
+    <div><label for="biz">Business name</label><input id="biz" name="business" autocomplete="organization"></div>
+   </div>
+   <div class="frow">
+    <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"></div>
+    <div><label for="phone">Best phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+   </div>
+   <label for="web">Website or social</label><input id="web" name="website" placeholder="Where your customers find you now">
+  </div>
+
+  <div class="panel">
+   <h3>The project</h3>
+   <label for="need">What do you need?</label>
+   <select id="need" name="need">
+    <option>Video</option><option>Photography</option><option>Photo and video together</option>
+    <option>Headshots for a team</option><option>Event coverage</option><option>Ongoing content</option>
+   </select>
+   <label for="goal">What should this work do for you?</label>
+   <textarea id="goal" name="goal" rows="4" placeholder="More bookings, a stronger website, something to run ads behind, a launch…"></textarea>
+   <label for="audience">Who needs to see it?</label>
+   <input id="audience" name="audience" placeholder="Your customers, in your words">
+   <div class="frow">
+    <label for="date">Target date</label>
+    <input id="date" name="date" type="date">
+   </div>
+   <label for="budget">Budget range</label>
+   <select id="budget" name="budget">
+    <option>Not sure yet</option><option>Under $500</option><option>$500 to $1,500</option>
+    <option>$1,500 to $3,000</option><option>$3,000 and up</option>
+   </select>
+  </div>
+
+  <div class="panel">
+   <h3>Logistics</h3>
+   <label for="loc">Where are we shooting?</label>
+   <input id="loc" name="location" placeholder="Address or venue, if you know it">
+   <label for="people">Who will be on camera?</label>
+   <input id="people" name="people" placeholder="Titles or roles are enough, no names needed">
+   <label for="notes">Anything else I should know</label>
+   <textarea id="notes" name="notes" rows="4" placeholder="Access, parking, timing, things to avoid, past work you liked"></textarea>
+   <button class="btn full" type="submit">Send my info</button>
+   <p class="form-status note" id="status"></p>
+  </div>
+ </form>
+</section>
+
+<section class="wrap band">
+ <h2>Not sure what you need yet?</h2>
+ <p>Use the estimate tool to see roughly what things cost, or just call and we will work it out.</p>
+ <a class="btn ghost" href="build-your-shoot.html">Get an instant estimate</a>
+</section>
+
+<footer class="site">
+ <div class="wrap">
+  <div class="cols">
+   <div><h4>Corey Stephens Media LLC</h4><p class="muted">Springfield &amp; Southwest Missouri.</p></div>
+   <div><h4>Contact</h4><p><a href="mailto:coreystephensmedia@gmail.com">coreystephensmedia@gmail.com</a><br><a href="tel:+14174142618">(417) 414-2618</a></p></div>
+   <div><h4>Studio</h4><p class="muted">The Pocket Society<br>Battlefield, Missouri<br>Text <a href="tel:+14174142618">417-414-2618</a></p></div>
+   <div><h4>More</h4><p><a href="onboarding.html">Client onboarding</a><br><a href="privacy.html">Privacy policy</a></p></div>
+  </div>
+  <p class="fine">&copy; <span id="yr">2026</span> Corey Stephens Media LLC.</p>
+ </div>
+</footer>
+
+<script>
+// Paste your Formspree endpoint between the quotes to have this form email you.
+const FORM_ENDPOINT = "";
+const f=document.getElementById("f"), st=document.getElementById("status");
+f.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const d=Object.fromEntries(new FormData(f).entries());
+ if(!d.name||!d.email){st.textContent="Your name and email, please.";return}
+ if(!FORM_ENDPOINT){st.textContent="This form is not connected yet. Email coreystephensmedia@gmail.com and I will get you set up.";return}
+ st.textContent="Sending…";
+ try{
+  const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
+  st.textContent=r.ok?"Got it — thank you. I will follow up with next steps.":"Something went wrong. Email coreystephensmedia@gmail.com instead.";
+ }catch(err){ st.textContent="Could not send it. Email coreystephensmedia@gmail.com instead."; }
+});
+document.getElementById("yr").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
